@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modul P5 – Gaya Hidup Berkelanjutan</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;user-select:none;
+  background:
+    repeating-linear-gradient(87deg,transparent 0,transparent 22px,rgba(0,0,0,.018) 22px,rgba(0,0,0,.018) 23px),
+    repeating-linear-gradient(92deg,transparent 0,transparent 55px,rgba(0,0,0,.01) 55px,rgba(0,0,0,.01) 57px),
+    radial-gradient(ellipse 160px 60px at 15% 25%,rgba(80,40,5,.13) 0%,transparent 70%),
+    radial-gradient(ellipse 100px 40px at 78% 68%,rgba(65,30,5,.10) 0%,transparent 70%),
+    linear-gradient(160deg,#7a4f28 0%,#a06838 10%,#c8894a 22%,#b07540 33%,#d49558 44%,#c08040 56%,#a86c32 68%,#c08848 80%,#9e6530 90%,#8a5525 100%)
+}
+.scene{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:16px}
+.topbar{background:rgba(20,10,3,.65);backdrop-filter:blur(10px);border:1px solid rgba(255,210,120,.12);border-radius:20px;padding:7px 24px;color:rgba(255,210,120,.7);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;font-weight:500}
+.book-shell{position:relative;width:900px;height:580px;box-shadow:0 3px 0 rgba(0,0,0,.5),0 14px 32px rgba(0,0,0,.6),0 40px 80px rgba(0,0,0,.4)}
+.page-dom{position:absolute;top:0;width:450px;height:580px;overflow:hidden;background:#f7f2e8;pointer-events:none}
+.page-dom.left{left:0;border-radius:8px 0 0 8px;box-shadow:inset -6px 0 18px rgba(0,0,0,.09)}
+.page-dom.right{right:0;border-radius:0 8px 8px 0;box-shadow:inset 6px 0 18px rgba(0,0,0,.09)}
+.spine{position:absolute;top:0;left:calc(50% - 7px);width:14px;height:100%;z-index:30;background:linear-gradient(to right,#b8b09a,#e5dcc4,#f2ead4,#e5dcc4,#b8b09a);box-shadow:0 0 18px rgba(0,0,0,.32)}
+#cv{position:absolute;top:0;left:0;width:900px;height:580px;z-index:20;border-radius:8px;cursor:default}
+.nav{display:flex;align-items:center;gap:18px}
+.nb{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,210,100,.3);background:rgba(18,8,2,.55);backdrop-filter:blur(4px);color:rgba(255,210,100,.8);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.nb:hover{background:rgba(18,8,2,.8);border-color:rgba(255,210,100,.7);transform:scale(1.05)}
+.nb:disabled{opacity:.2;cursor:default;transform:none}
+.pc{font-size:11px;color:rgba(255,210,110,.55);letter-spacing:.1em;min-width:80px;text-align:center}
+.hint{font-size:10px;color:rgba(255,210,110,.28);letter-spacing:.07em}
+/* ── Page styles ── */
+.pg{width:100%;height:100%;background:#f7f2e8;padding:28px 24px;display:flex;flex-direction:column;position:relative;font-size:12px;line-height:1.65;color:#1a2e22;overflow:hidden}
+.pg.dark{background:linear-gradient(148deg,#1b4332 0%,#2d6a4f 55%,#245c42 100%);color:#fff}
+.pg.soft{background:#edf5f0}
+.pn{position:absolute;font-size:9px;color:rgba(0,0,0,.16);letter-spacing:.07em;font-weight:500}
+.pn.bl{bottom:12px;left:18px}.pn.br{bottom:12px;right:18px}
+.pg.dark .pn{color:rgba(255,255,255,.18)}
+.eyebrow{font-size:9px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#52796f;margin-bottom:5px}
+.pg.dark .eyebrow{color:#74c69d}
+.h1{font-family:'DM Serif Display',serif;font-size:22px;line-height:1.15;color:#2d6a4f;margin-bottom:3px}
+.pg.dark .h1{color:#fff}
+.h2{font-family:'DM Serif Display',serif;font-size:14px;color:#2d6a4f;margin:10px 0 5px}
+.pg.dark .h2{color:#74c69d}
+.rule{width:40px;height:2.5px;background:#d4a017;border-radius:2px;margin:8px 0 14px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:600;background:rgba(45,106,79,.1);color:#2d6a4f;margin-bottom:8px}
+.pg.dark .chip{background:rgba(255,255,255,.13);color:#d4f5e4}
+p{margin-bottom:7px;color:#3a4a3e;font-size:11.5px;line-height:1.6}
+.pg.dark p{color:rgba(255,255,255,.82)}
+ul{padding-left:15px;margin-bottom:8px}
+li{margin-bottom:3px;font-size:11.5px;color:#3a4a3e;line-height:1.55}
+.pg.dark li{color:rgba(255,255,255,.82)}
+.callout{background:rgba(45,106,79,.07);border-left:3px solid #74c69d;border-radius:0 5px 5px 0;padding:9px 12px;margin:8px 0;font-size:11px;color:#1a3a28}
+.pg.dark .callout{background:rgba(255,255,255,.08);border-color:#d4a017;color:rgba(255,255,255,.9)}
+.step{display:flex;gap:10px;margin-bottom:9px;align-items:flex-start}
+.step-num{min-width:24px;height:24px;border-radius:50%;background:#2d6a4f;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.pg.dark .step-num{background:rgba(255,255,255,.18)}
+.step-text{font-size:11.5px;line-height:1.55;color:#3a4a3e}
+.pg.dark .step-text{color:rgba(255,255,255,.85)}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.tag{padding:3px 11px;border-radius:20px;border:1.5px solid #74c69d;font-size:10px;color:#2d6a4f;font-weight:500}
+.pg.dark .tag{border-color:rgba(255,255,255,.3);color:rgba(255,255,255,.9)}
+table{width:100%;border-collapse:collapse;font-size:10.5px;margin-top:6px}
+th{background:#2d6a4f;color:#fff;padding:6px 8px;text-align:left;font-weight:600;font-size:10px;letter-spacing:.04em}
+td{padding:5px 8px;border-bottom:1px solid rgba(45,106,79,.1);vertical-align:top;font-size:10.5px}
+tr:nth-child(even) td{background:rgba(45,106,79,.04)}
+.badge-row{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.badge{padding:4px 13px;background:rgba(255,255,255,.1);border-radius:5px;font-size:10px;color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.18)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.mini-card{background:rgba(45,106,79,.07);border-radius:6px;padding:9px 10px;font-size:11px}
+.pg.dark .mini-card{background:rgba(255,255,255,.08)}
+.mini-card b{display:block;color:#2d6a4f;margin-bottom:4px;font-size:10.5px}
+.pg.dark .mini-card b{color:#74c69d}
+.emoji-big{font-size:28px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="scene">
+  <div class="topbar">📗 Modul P5 &nbsp;·&nbsp; Gaya Hidup Berkelanjutan &nbsp;·&nbsp; Guru: M. Nurjalil</div>
+  <div class="book-shell" id="shell">
+    <div class="page-dom left" id="PL"></div>
+    <div class="page-dom right" id="PR"></div>
+    <div class="spine"></div>
+    <canvas id="cv" width="900" height="580"></canvas>
+  </div>
+  <div class="nav">
+    <button class="nb" id="bP">&#8592;</button>
+    <div class="pc" id="pc">Cover</div>
+    <button class="nb" id="bN">&#8594;</button>
+  </div>
+  <div class="hint">Seret halaman kanan ke kiri (maju) atau kiri ke kanan (mundur) &nbsp;·&nbsp; Tombol ← →</div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// HALAMAN — KONTEN UNTUK SISWA
+// Guru: M. Nurjalil
+// ═══════════════════════════════════════════
+const PAGES = [
+
+// SPREAD 0 — hal 0 (kiri cover dalam) + hal 1 (kanan)
+// Kita buat cover sebagai canvas drawn (bukan PAGES[]),
+// spread 0 = halaman 1-2 setelah cover terbuka
+
+// hal 0 — Judul/Daftar isi kiri
+{bg:'#1f4e35', html:`<div class="pg dark" style="background:linear-gradient(155deg,#163829,#2d6a4f 55%,#3a7a5a);justify-content:flex-end;padding-bottom:32px">
+  <div style="position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 18px,rgba(255,255,255,.015) 18px,rgba(255,255,255,.015) 19px);pointer-events:none"></div>
+  <div style="position:absolute;top:24px;right:24px;width:72px;height:72px;border-radius:50%;border:2px solid rgba(116,198,157,.3);display:flex;align-items:center;justify-content:center;font-size:32px">🌿</div>
+  <div class="eyebrow">Projek Penguatan Profil Pelajar Pancasila</div>
+  <div class="h1" style="font-size:32px;line-height:1.05;color:#fff;margin-bottom:8px">Menjaga<br><span style="color:#74c69d">Bumi</span><br>Kita</div>
+  <p style="color:rgba(255,255,255,.6);font-size:11px;margin:0 0 12px">Tema: <b style="color:#d4a017">Gaya Hidup Berkelanjutan</b></p>
+  <div class="badge-row"><div class="badge">📚 Kelas X</div><div class="badge">🕐 32 JP</div><div class="badge">SMK Fase E</div></div>
+  <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1);font-size:9px;color:rgba(255,255,255,.35)">Guru: <b style="color:rgba(255,255,255,.6)">M. Nurjalil</b> &nbsp;·&nbsp; Buku Kerja Siswa · 2025</div>
+</div>`},
+
+// hal 1 — Daftar isi kanan
+{bg:'#f7f2e8', html:`<div class="pg">
+  <div class="eyebrow">Isi Buku</div>
+  <div class="h1">Apa yang Akan Kamu Pelajari?</div>
+  <div class="rule"></div>
+  <div class="step"><div class="step-num">1</div><div class="step-text"><b>Kenali Masalah</b><br>Observasi lingkungan sekitarmu</div></div>
+  <div class="step"><div class="step-num">2</div><div class="step-text"><b>Cari Tahu Lebih Dalam</b><br>Riset data & wawancara warga</div></div>
+  <div class="step"><div class="step-num">3</div><div class="step-text"><b>Analisis & Rencanakan</b><br>Temukan solusi terbaik kelompok</div></div>
+  <div class="step"><div class="step-num">4</div><div class="step-text"><b>Beraksi Nyata</b><br>Laksanakan rencana di lapangan</div></div>
+  <div class="step"><div class="step-num">5</div><div class="step-text"><b>Dokumentasi & Presentasi</b><br>Bagikan hasil karyamu</div></div>
+  <div class="step"><div class="step-num">6</div><div class="step-text"><b>Refleksi Diri</b><br>Apa yang sudah kamu pelajari?</div></div>
+  <div class="callout" style="margin-top:auto">📌 Buku ini milikmu. Tulis, coret, dan isi dengan penuh semangat!</div>
+  <div class="pn br">2</div>
+</div>`},
+
+// hal 2 — Kenapa peduli (kiri)
+{bg:'#edf5f0', html:`<div class="pg soft">
+  <div class="eyebrow">Tentang Projek Ini</div>
+  <div class="h1">Kenapa Kita Harus Peduli?</div>
+  <div class="rule"></div>
+  <p>Setiap hari, kita membuang sampah, menggunakan listrik, dan meminum air bersih. Tapi pernahkah kamu bertanya…</p>
+  <div class="callout"><b>💭 "Ke mana sampah itu pergi? Apakah air bersih akan habis? Siapa yang menjaga lingkungan kita?"</b></div>
+  <p>Dalam projek ini, <b>kamu adalah agennya</b>. Kamu akan mengamati, meneliti, dan bertindak untuk perubahan nyata di sekitarmu.</p>
+  <div class="h2">Yang Akan Kamu Capai</div>
+  <ul>
+    <li>Memahami masalah lingkungan di sekitar sekolah/rumah</li>
+    <li>Menemukan solusi kreatif berbasis data lapangan</li>
+    <li>Bekerja sama dalam tim yang solid</li>
+    <li>Mempresentasikan ideamu dengan percaya diri</li>
+  </ul>
+  <div class="pn bl">3</div>
+</div>`},
+
+// hal 3 — Profil Pelajar (kanan)
+{bg:'#f7f2e8', html:`<div class="pg">
+  <div class="eyebrow">Profil Pelajar Pancasila</div>
+  <div class="h1">Karakter yang Kamu Kembangkan</div>
+  <div class="rule"></div>
+  <div class="two-col">
+    <div class="mini-card"><b>🌱 Beriman & Bertakwa</b>Merawat alam adalah bentuk syukur kepada Tuhan yang menciptakannya.</div>
+    <div class="mini-card"><b>🤝 Bergotong Royong</b>Bekerja sama tim menyelesaikan tantangan lingkungan bersama.</div>
+    <div class="mini-card"><b>💡 Bernalar Kritis</b>Menganalisis masalah, mencari fakta, membuat keputusan berbasis bukti.</div>
+    <div class="mini-card"><b>🎨 Kreatif</b>Menemukan cara-cara baru yang inovatif untuk menjaga lingkungan.</div>
+  </div>
+  <div class="callout">✨ Di akhir projek, Bpk. M. Nurjalil akan menilai perkembanganmu di 4 karakter ini!</div>
+  <div class="pn br">4</div>
+</div>`},
+
+// hal 4 — Alur projek (kiri)
+{bg:'#1f4e35', html:`<div class="pg dark">
+  <div class="eyebrow">Alur Projek</div>
+  <div class="h1">4 Tahap Perjalananmu</div>
+  <div class="rule"></div>
+  <div class="step"><div class="step-num">🔍</div><div class="step-text"><b>TEMUKAN (8 JP)</b><br>Observasi & identifikasi masalah lingkungan di sekitarmu</div></div>
+  <div class="step"><div class="step-num">💭</div><div class="step-text"><b>BAYANGKAN (6 JP)</b><br>Brainstorming solusi, studi kasus, pilih ide terbaik</div></div>
+  <div class="step"><div class="step-num">🌱</div><div class="step-text"><b>LAKUKAN (10 JP)</b><br>Aksi nyata: kampanye, kebun, bank sampah, mural</div></div>
+  <div class="step"><div class="step-num">📢</div><div class="step-text"><b>BAGIKAN (8 JP)</b><br>Presentasi, publikasi media sosial, pameran</div></div>
+  <div class="callout">Total: <b>32 JP</b> · 1 semester · Setiap tahap ada lembar kerja yang harus diisi.</div>
+  <div class="pn bl">5</div>
+</div>`},
+
+// hal 5 — Jadwal (kanan)
+{bg:'#f7f2e8', html:`<div class="pg">
+  <div class="eyebrow">Rencana Kegiatan</div>
+  <div class="h1">Jadwal 8 Minggu</div>
+  <div class="rule"></div>
+  <table>
+    <thead><tr><th>Minggu</th><th>Kegiatan</th><th>JP</th></tr></thead>
+    <tbody>
+      <tr><td>1–2</td><td>Observasi lapangan & wawancara warga</td><td>8</td></tr>
+      <tr><td>3</td><td>Analisis data & diskusi kelompok</td><td>4</td></tr>
+      <tr><td>4</td><td>Susun rencana aksi kelompok</td><td>4</td></tr>
+      <tr><td>5–6</td><td>Pelaksanaan aksi nyata di lapangan</td><td>8</td></tr>
+      <tr><td>7</td><td>Buat laporan & produk kreatif</td><td>4</td></tr>
+      <tr><td>8</td><td>Presentasi & refleksi bersama</td><td>4</td></tr>
+    </tbody>
+  </table>
+  <div class="callout" style="margin-top:10px">📅 Catat jadwal ini di agendamu. Tanyakan ke Bpk. M. Nurjalil jika ada pertanyaan!</div>
+  <div class="pn br">6</div>
+</div>`},
+
+// hal 6 — Aktivitas 1 (kiri)
+{bg:'#edf5f0', html:`<div class="pg soft">
+  <div class="chip">🔍 Aktivitas 1 · 4 JP · Observasi</div>
+  <div class="h1">Apa yang Terjadi di Sekitarmu?</div>
+  <div class="rule"></div>
+  <div class="callout"><b>Pertanyaan Pemantik dari M. Nurjalil:</b><br>Masalah lingkungan apa yang paling kamu rasakan di sekitar sekolah atau rumahmu?</div>
+  <div class="h2">Langkah-langkah Kamu</div>
+  <div class="step"><div class="step-num">1</div><div class="step-text">Berjalan di area sekolah/kampung. Amati dengan teliti!</div></div>
+  <div class="step"><div class="step-num">2</div><div class="step-text">Foto minimal <b>5 titik masalah</b> yang kamu temukan</div></div>
+  <div class="step"><div class="step-num">3</div><div class="step-text">Diskusi kelompok (4–5 orang), pilih <b>1 isu utama</b></div></div>
+  <div class="step"><div class="step-num">4</div><div class="step-text">Tulis temuan di Lembar Kerja Observasi (LK-1)</div></div>
+  <div class="callout">💡 Tidak ada jawaban yang salah. Perhatikan hal-hal kecil yang sering diabaikan!</div>
+  <div class="pn bl">7</div>
+</div>`},
+
+// hal 7 — Aktivitas 2 (kanan)
+{bg:'#f7f2e8', html:`<div class="pg">
+  <div class="chip">📋 Aktivitas 2 · 4 JP · Riset</div>
+  <div class="h1">Gali Lebih Dalam!</div>
+  <div class="rule"></div>
+  <p>Setelah menemukan isu, sekarang saatnya jadi <b>peneliti muda</b>!</p>
+  <div class="h2">Yang Harus Kamu Lakukan</div>
+  <div class="step"><div class="step-num">1</div><div class="step-text"><b>Wawancara</b> minimal 3 warga atau guru tentang isu ini</div></div>
+  <div class="step"><div class="step-num">2</div><div class="step-text"><b>Cari data</b> dari artikel berita / internet (min. 2 sumber)</div></div>
+  <div class="step"><div class="step-num">3</div><div class="step-text"><b>Sajikan temuan</b> dalam bentuk poster atau infografis</div></div>
+  <div class="callout"><b>📌 Contoh pertanyaan wawancara:</b><br>
+  • "Sudah berapa lama masalah ini terjadi?"<br>
+  • "Apa menurut Bapak/Ibu penyebab utamanya?"<br>
+  • "Adakah yang pernah mencoba solusi?"</div>
+  <div class="tags"><div class="tag">Bernalar Kritis</div><div class="tag">Komunikasi</div><div class="tag">Digital Literacy</div></div>
+  <div class="pn br">8</div>
+</div>`},
+
+// hal 8 — Aktivitas 3 (kiri)
+{bg:'#1f4e35', html:`<div class="pg dark">
+  <div class="chip">💡 Aktivitas 3 · 4 JP · Analisis</div>
+  <div class="h1">Dari Masalah ke Solusi</div>
+  <div class="rule"></div>
+  <p>Gunakan teknik <b>5W+1H</b> untuk memahami akar masalah:</p>
+  <div class="two-col">
+    <div class="mini-card"><b>What?</b>Apa masalahnya?</div>
+    <div class="mini-card"><b>Who?</b>Siapa yang terdampak?</div>
+    <div class="mini-card"><b>When?</b>Sejak kapan terjadi?</div>
+    <div class="mini-card"><b>Where?</b>Di mana lokasinya?</div>
+    <div class="mini-card"><b>Why?</b>Kenapa bisa terjadi?</div>
+    <div class="mini-card"><b>How?</b>Bagaimana dampaknya?</div>
+  </div>
+  <div class="callout">Usulkan <b>minimal 3 solusi</b>, lalu pilih yang paling feasible bersama Bpk. M. Nurjalil!</div>
+  <div class="pn bl">9</div>
+</div>`},
+
+// hal 9 — LK Analisis (kanan)
+{bg:'#f7f2e8', html:`<div class="pg">
+  <div class="chip">📝 Lembar Kerja 3</div>
+  <div class="h1">Bagan Analisis Masalahku</div>
+  <div class="rule"></div>
+  <p>Isi bagan ini bersama kelompokmu:</p>
+  <table>
+    <thead><tr><th>Pertanyaan</th><th>Jawaban Kelompok Kami</th></tr></thead>
+    <tbody>
+      <tr><td><b>Isu Utama</b></td><td style="color:#bbb;font-style:italic">Tulis di sini...</td></tr>
+      <tr><td><b>Penyebab</b></td><td style="color:#bbb;font-style:italic">Tulis di sini...</td></tr>
+      <tr><td><b>Dampak</b></td><td style="color:#bbb;font-style:italic">Tulis di sini...</td></tr>
+      <tr><td><b>Solusi 1</b></td><td style="color:#bbb;font-style:italic">Tulis di sini...</td></tr>
+      <tr><td><b>Solusi 2</b></td><td style="color:#bbb;font-style:italic">Tulis di sini...</td></tr>
+      <tr><td><b>Pilihan Kami</b></td><td style="color:#bbb;font-style:italic">Tulis di sini...</td></tr>
+    </tbody>
+  </table>
+  <div class="callout" style="margin-top:10px">✏️ Kumpulkan ke Bpk. M.Nurjalil setelah selesai diisi.</div>
+  <div class="pn br">10</div>
+</div>`},
+
+// hal 10 — Aksi Nyata (kiri)
+{bg:'#edf5f0', html:`<div class="pg soft">
+  <div class="chip">🌱 Aktivitas 4 · 4 JP · Aksi Nyata</div>
+  <div class="h1">Saatnya Bergerak!</div>
+  <div class="rule"></div>
+  <p>Pilih <b>1 aksi nyata</b> yang sesuai isu kelompokmu:</p>
+  <div class="step"><div class="step-num">🌿</div><div class="step-text"><b>Berkebun</b> — Tanam sayur/tanaman obat di pot atau lahan sekolah</div></div>
+  <div class="step"><div class="step-num">♻️</div><div class="step-text"><b>Bank Sampah Mini</b> — Pilah sampah di kelas, catat bobotnya setiap hari</div></div>
+  <div class="step"><div class="step-num">💧</div><div class="step-text"><b>Kampanye</b> — Hemat air & energi, buat poster edukasi di sekolah</div></div>
+  <div class="step"><div class="step-num">🎨</div><div class="step-text"><b>Mural / Instalasi</b> — Karya seni visual dari barang daur ulang</div></div>
+  <div class="callout">🔥 <b>Tantangan:</b> Libatkan warga sekitar sekolah dalam aksimu!</div>
+  <div class="pn bl">11</div>
+</div>`},
+
+// hal 11 — Dokumentasi (kanan)
+{bg:'#f7f2e8', html:`<div class="pg">
+  <div class="chip">📸 Aktivitas 5 · 4 JP · Dokumentasi</div>
+  <div class="h1">Rekam Perjalananmu</div>
+  <div class="rule"></div>
+  <p>Dokumentasi adalah bukti kerja kerasmu. Lakukan ini setiap hari aksi:</p>
+  <div class="step"><div class="step-num">1</div><div class="step-text"><b>Jurnal Harian</b> — Tulis apa yang kamu lakukan, rasakan, dan pelajari</div></div>
+  <div class="step"><div class="step-num">2</div><div class="step-text"><b>Foto & Video</b> — Dokumentasi proses, bukan hanya hasil. Max 3 menit.</div></div>
+  <div class="step"><div class="step-num">3</div><div class="step-text"><b>Data Perubahan</b> — Catat kondisi sebelum vs sesudah aksimu</div></div>
+  <div class="callout"><b>📊 Contoh data:</b><br>
+  • Berat sampah per hari sebelum & sesudah bank sampah<br>
+  • Jumlah tanaman yang tumbuh setiap minggu<br>
+  • Jumlah orang yang melihat kampanyemu</div>
+  <div class="pn br">12</div>
+</div>`},
+
+// hal 12 — Presentasi (kiri)
+{bg:'#1f4e35', html:`<div class="pg dark">
+  <div class="chip">🎤 Aktivitas 6 · 4 JP · Presentasi</div>
+  <div class="h1">Bagikan ke Dunia!</div>
+  <div class="rule"></div>
+  <p>Pilih <b>1 format presentasi</b> bersama M. Nurjalil:</p>
+  <div class="step"><div class="step-num">A</div><div class="step-text"><b>Pameran Poster</b> — Pajang karya + demo langsung kepada tamu undangan</div></div>
+  <div class="step"><div class="step-num">B</div><div class="step-text"><b>Video Dokumenter</b> — Tayangkan video perjalanan projekmu (3–5 menit)</div></div>
+  <div class="step"><div class="step-num">C</div><div class="step-text"><b>Presentasi Lisan</b> — Pidato singkat + sesi tanya jawab (10 menit)</div></div>
+  <div class="callout">Unggah hasilmu di media sosial sekolah. Tunjukkan bahwa anak SMK bisa berubah!</div>
+  <div class="pn bl">13</div>
+</div>`},
+
+// hal 13 — Produk akhir (kanan)
+{bg:'#f7f2e8', html:`<div class="pg">
+  <div class="eyebrow">Produk Akhir</div>
+  <div class="h1">Yang Harus Dikumpulkan</div>
+  <div class="rule"></div>
+  <div class="step"><div class="step-num">✔</div><div class="step-text"><b>Laporan Projek Tertulis</b><br>3–5 halaman: latar belakang, proses, hasil, refleksi</div></div>
+  <div class="step"><div class="step-num">✔</div><div class="step-text"><b>Jurnal Harian</b><br>Minimal 4 entri selama proses aksi berlangsung</div></div>
+  <div class="step"><div class="step-num">✔</div><div class="step-text"><b>Produk Kreatif</b><br>Video/poster/infografis yang sudah dipublikasikan</div></div>
+  <div class="step"><div class="step-num">✔</div><div class="step-text"><b>Refleksi Pribadi</b><br>Lembar refleksi akhir (diisi secara individu)</div></div>
+  <div class="callout">📬 Kumpulkan ke <b>Bpk. M. Nurjalil</b> paling lambat Minggu ke-8.</div>
+  <div class="pn br">14</div>
+</div>`},
+
+// hal 14 — Penilaian (kiri)
+{bg:'#edf5f0', html:`<div class="pg soft">
+  <div class="eyebrow">Penilaian oleh Bpk. Nurjalil</div>
+  <div class="h1">Bagaimana Kamu Dinilai?</div>
+  <div class="rule"></div>
+  <p>Penilaian P5 bukan angka, tapi <b>deskripsi perkembanganmu</b>. Ada 4 level:</p>
+  <table>
+    <thead><tr><th>Level</th><th>Artinya</th></tr></thead>
+    <tbody>
+      <tr><td><b>BB</b> — Belum Berkembang</td><td>Masih perlu banyak dukungan</td></tr>
+      <tr><td><b>MB</b> — Mulai Berkembang</td><td>Sudah ada usaha, perlu konsistensi</td></tr>
+      <tr><td><b>BSH</b> — Berkembang Sesuai Harapan</td><td>Sudah mencapai target</td></tr>
+      <tr><td><b>SB</b> — Sangat Berkembang</td><td>Melampaui harapan, jadi teladan</td></tr>
+    </tbody>
+  </table>
+  <div class="callout" style="margin-top:10px">🎯 Target kamu: capai <b>BSH</b> di semua aspek, berjuang untuk <b>SB</b>!</div>
+  <div class="pn bl">15</div>
+</div>`},
+
+// hal 15 — Rubrik (kanan)
+{bg:'#f7f2e8', html:`<div class="pg">
+  <div class="eyebrow">Rubrik Penilaian</div>
+  <div class="h1">Aspek yang Dilihat Guru</div>
+  <div class="rule"></div>
+  <table>
+    <thead><tr><th>Aspek</th><th>MB</th><th>BSH</th><th>SB</th></tr></thead>
+    <tbody>
+      <tr><td><b>Observasi</b></td><td>Ada catatan</td><td>Sistematis</td><td>Detail & kreatif</td></tr>
+      <tr><td><b>Analisis</b></td><td>Ada sebab</td><td>Sebab-akibat</td><td>+ Solusi inovatif</td></tr>
+      <tr><td><b>Kolaborasi</b></td><td>Aktif kadang</td><td>Selalu aktif</td><td>Memimpin tim</td></tr>
+      <tr><td><b>Produk</b></td><td>Selesai dasar</td><td>Lengkap & rapi</td><td>Kreatif & menginspirasi</td></tr>
+      <tr><td><b>Presentasi</b></td><td>Cukup jelas</td><td>Jelas & percaya diri</td><td>Meyakinkan</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:9.5px;margin-top:8px;color:#999">Penilaian P5 tidak menggunakan angka — dicatat sebagai deskripsi di rapor.</p>
+  <div class="pn br">16</div>
+</div>`},
+
+// hal 16 — Refleksi (kiri)
+{bg:'#1f4e35', html:`<div class="pg dark">
+  <div class="eyebrow">Refleksi Diri</div>
+  <div class="h1">Apa yang Sudah Kamu Pelajari?</div>
+  <div class="rule"></div>
+  <p>Di akhir projek, Bpk. Nurjalil akan memandu sesi refleksi bersama. Pikirkan pertanyaan ini:</p>
+  <div class="step"><div class="step-num">💭</div><div class="step-text">Apa hal paling berkesan yang kamu lakukan dalam projek ini?</div></div>
+  <div class="step"><div class="step-num">💭</div><div class="step-text">Tantangan apa yang paling sulit? Bagaimana kamu mengatasinya?</div></div>
+  <div class="step"><div class="step-num">💭</div><div class="step-text">Apa perubahan nyata yang berhasil kelompokmu ciptakan?</div></div>
+  <div class="step"><div class="step-num">💭</div><div class="step-text">Sikap apa yang ingin kamu terus kembangkan setelah ini?</div></div>
+  <div class="callout">Tuliskan refleksimu dengan jujur dan kumpulkan ke Bpk. Nurjalil.</div>
+  <div class="pn bl">17</div>
+</div>`},
+
+// hal 17 — Penutup (kanan)
+{bg:'#f7f2e8', html:`<div class="pg" style="justify-content:center;align-items:center;text-align:center">
+  <div class="emoji-big">🌍</div>
+  <div class="eyebrow" style="text-align:center">Penutup</div>
+  <div class="h1" style="text-align:center;font-size:24px">Selamat!<br>Kamu Sudah Bergerak<br>untuk Bumi 🌿</div>
+  <div class="rule" style="margin:12px auto"></div>
+  <p style="text-align:center;max-width:290px;font-style:italic;color:#52796f">"Perubahan besar selalu dimulai dari langkah kecil yang dilakukan dengan hati yang tulus."</p>
+  <div class="tags" style="justify-content:center;margin-top:12px">
+    <div class="tag">P5 · 2025</div><div class="tag">Gaya Hidup Berkelanjutan</div>
+  </div>
+  <p style="font-size:11px;color:#52796f;margin-top:14px;font-weight:600">Guru: M. Nurjalil</p>
+  <p style="font-size:10px;color:#bbb;margin-top:4px">Buku Kerja Siswa · SMK Fase E</p>
+  <div class="pn br">18</div>
+</div>`}
+];
+
+// ═══════════════════════════════════════════════════
+// CONSTANTS & DOM
+// ═══════════════════════════════════════════════════
+const BW=900, BH=580, PW=450;
+const cv    = document.getElementById('cv');
+const ctx   = cv.getContext('2d');
+const PL    = document.getElementById('PL');
+const PR    = document.getElementById('PR');
+const pcEl  = document.getElementById('pc');
+const bP    = document.getElementById('bP');
+const bN    = document.getElementById('bN');
+const shell = document.getElementById('shell');
+
+const TOTAL  = PAGES.length;          // total pages
+const NSPR   = Math.ceil(TOTAL / 2);  // number of spreads (each = 2 pages)
+
+// currentSpread: -1 = cover closed, 0..NSPR-1 = open spread
+let currentSpread = -1;
+let busy = false;
+
+// ═══════════════════════════════════════════════════
+// BITMAP CACHE
+// ═══════════════════════════════════════════════════
+const BC = {};
+const PAGE_CSS = `*{box-sizing:border-box;margin:0;padding:0}
+.pg{width:100%;height:100%;padding:28px 24px;display:flex;flex-direction:column;position:relative;font-size:12px;line-height:1.65;color:#1a2e22;overflow:hidden;font-family:Georgia,sans-serif}
+.pg.dark{background:linear-gradient(148deg,#1b4332,#2d6a4f 55%,#245c42);color:#fff}
+.pg.soft{background:#edf5f0}
+.pn{position:absolute;font-size:9px;color:rgba(0,0,0,.16)}.pn.bl{bottom:12px;left:18px}.pn.br{bottom:12px;right:18px}
+.pg.dark .pn{color:rgba(255,255,255,.18)}
+.eyebrow{font-size:9px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#52796f;margin-bottom:5px}
+.pg.dark .eyebrow{color:#74c69d}
+.h1{font-size:22px;line-height:1.15;color:#2d6a4f;margin-bottom:3px;font-weight:700}
+.pg.dark .h1{color:#fff}
+.h2{font-size:14px;color:#2d6a4f;margin:10px 0 5px;font-weight:700}
+.pg.dark .h2{color:#74c69d}
+.rule{width:40px;height:2.5px;background:#d4a017;border-radius:2px;margin:8px 0 14px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:600;background:rgba(45,106,79,.1);color:#2d6a4f;margin-bottom:8px}
+.pg.dark .chip{background:rgba(255,255,255,.13);color:#d4f5e4}
+p{margin-bottom:7px;color:#3a4a3e;font-size:11.5px;line-height:1.6}
+.pg.dark p{color:rgba(255,255,255,.82)}
+ul{padding-left:15px;margin-bottom:8px}li{margin-bottom:3px;font-size:11.5px;color:#3a4a3e}
+.pg.dark li{color:rgba(255,255,255,.82)}
+.callout{background:rgba(45,106,79,.07);border-left:3px solid #74c69d;border-radius:0 5px 5px 0;padding:9px 12px;margin:8px 0;font-size:11px;color:#1a3a28}
+.pg.dark .callout{background:rgba(255,255,255,.08);border-color:#d4a017;color:rgba(255,255,255,.9)}
+.step{display:flex;gap:10px;margin-bottom:9px;align-items:flex-start}
+.step-num{min-width:24px;height:24px;border-radius:50%;background:#2d6a4f;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.pg.dark .step-num{background:rgba(255,255,255,.18)}
+.step-text{font-size:11.5px;line-height:1.55;color:#3a4a3e}
+.pg.dark .step-text{color:rgba(255,255,255,.85)}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.tag{padding:3px 11px;border-radius:20px;border:1.5px solid #74c69d;font-size:10px;color:#2d6a4f;font-weight:500}
+.pg.dark .tag{border-color:rgba(255,255,255,.3);color:rgba(255,255,255,.9)}
+table{width:100%;border-collapse:collapse;font-size:10.5px;margin-top:6px}
+th{background:#2d6a4f;color:#fff;padding:6px 8px;text-align:left;font-weight:600;font-size:10px}
+td{padding:5px 8px;border-bottom:1px solid rgba(45,106,79,.1);vertical-align:top;font-size:10.5px}
+tr:nth-child(even) td{background:rgba(45,106,79,.04)}
+.badge-row{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.badge{padding:4px 13px;background:rgba(255,255,255,.1);border-radius:5px;font-size:10px;color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.18)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.mini-card{background:rgba(45,106,79,.07);border-radius:6px;padding:9px 10px;font-size:11px}
+.pg.dark .mini-card{background:rgba(255,255,255,.08)}
+.mini-card b{display:block;color:#2d6a4f;margin-bottom:4px;font-size:10.5px}
+.pg.dark .mini-card b{color:#74c69d}
+.emoji-big{font-size:28px;margin-bottom:10px}`;
+
+function cachePage(i) {
+  if (i < 0 || i >= TOTAL || BC[i]) return;
+  BC[i] = { bmp: null, loading: true };
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${PW}" height="${BH}">
+    <foreignObject width="${PW}" height="${BH}">
+      <div xmlns="http://www.w3.org/1999/xhtml"><style>${PAGE_CSS}</style>${PAGES[i].html}</div>
+    </foreignObject></svg>`;
+  const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+  const img = new Image();
+  img.onload = () => {
+    const oc = new OffscreenCanvas(PW, BH);
+    const oc2 = oc.getContext('2d');
+    oc2.fillStyle = PAGES[i].bg || '#f7f2e8';
+    oc2.fillRect(0, 0, PW, BH);
+    oc2.drawImage(img, 0, 0);
+    createImageBitmap(oc).then(bmp => { BC[i].bmp = bmp; BC[i].loading = false; });
+    URL.revokeObjectURL(url);
+  };
+  img.src = url;
+}
+function getBmp(i) {
+  if (i < 0 || i >= TOTAL) return null;
+  if (!BC[i]) cachePage(i);
+  return BC[i]?.bmp || null;
+}
+function preload(s) {
+  for (let i = s * 2 - 2; i <= s * 2 + 5; i++) cachePage(i);
+}
+
+// ═══════════════════════════════════════════════════
+// DISPLAY
+// ═══════════════════════════════════════════════════
+function drawCover() {
+  ctx.clearRect(0, 0, BW, BH);
+
+  // Full green cover background
+  const g = ctx.createLinearGradient(0, 0, BW, BH);
+  g.addColorStop(0, '#0f2d1e'); g.addColorStop(.5, '#1b4332'); g.addColorStop(1, '#163829');
+  ctx.fillStyle = g;
+  ctx.roundRect(0, 0, BW, BH, 8); ctx.fill();
+
+  // Subtle diagonal grid
+  ctx.save(); ctx.globalAlpha = 0.025;
+  for (let y = 0; y < BH; y += 18) { ctx.fillStyle = '#fff'; ctx.fillRect(0, y, BW, 1); }
+  for (let x = 0; x < BW; x += 18) ctx.fillRect(x, 0, 1, BH);
+  ctx.restore();
+
+  // Decorative border frame
+  ctx.save();
+  ctx.strokeStyle = 'rgba(116,198,157,.18)'; ctx.lineWidth = 1;
+  ctx.strokeRect(24, 18, BW - 48, BH - 36);
+  ctx.strokeStyle = 'rgba(116,198,157,.08)'; ctx.lineWidth = 1;
+  ctx.strokeRect(30, 24, BW - 60, BH - 48);
+  ctx.restore();
+
+  // Logo emblem
+  ctx.save();
+  ctx.strokeStyle = 'rgba(116,198,157,.35)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(BW / 2, 165, 72, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(BW / 2, 165, 60, 0, Math.PI * 2); ctx.stroke();
+  ctx.font = '36px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('🌿', BW / 2, 165);
+  ctx.restore();
+
+  // School/subject label
+  ctx.save();
+  ctx.fillStyle = 'rgba(116,198,157,.55)';
+  ctx.font = '9px sans-serif'; ctx.textAlign = 'center'; ctx.letterSpacing = '4px';
+  ctx.fillText('PROJEK PENGUATAN PROFIL PELAJAR PANCASILA', BW / 2, 264);
+
+  // Main title
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 48px Georgia,serif'; ctx.letterSpacing = '1px';
+  ctx.fillText('GAYA HIDUP', BW / 2, 318);
+  ctx.font = 'italic 42px Georgia,serif';
+  ctx.fillStyle = '#74c69d';
+  ctx.fillText('BERKELANJUTAN', BW / 2, 368);
+
+  // Subtitle
+  ctx.fillStyle = 'rgba(255,255,255,.38)';
+  ctx.font = '11px sans-serif'; ctx.letterSpacing = '1px';
+  ctx.fillText('Menjaga Bumi Kita · SMK Kelas X · 2025', BW / 2, 404);
+
+  // Teacher name — prominent
+  ctx.fillStyle = '#d4a017';
+  ctx.font = 'bold 13px sans-serif'; ctx.letterSpacing = '2px';
+  ctx.fillText('GURU: M. NURJALIL', BW / 2, 438);
+
+  // Badges
+  const bads = ['📚 Kelas X', '🕐 32 JP', 'Fase E'];
+  let bx = BW / 2 - 155;
+  bads.forEach(b => {
+    ctx.fillStyle = 'rgba(255,255,255,.08)';
+    ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.roundRect(bx, 460, 100, 24, 12); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,.65)';
+    ctx.font = '10px sans-serif'; ctx.letterSpacing = '0px';
+    ctx.fillText(b, bx + 50, 472); bx += 110;
+  });
+
+  // Hint
+  ctx.fillStyle = 'rgba(255,255,255,.2)';
+  ctx.font = '10px sans-serif';
+  ctx.fillText('👉 Seret halaman kanan ke kiri untuk membuka', BW / 2, 524);
+  ctx.restore();
+
+  // Spine
+  ctx.save();
+  const sg = ctx.createLinearGradient(BW / 2 - 7, 0, BW / 2 + 7, 0);
+  sg.addColorStop(0, 'rgba(0,0,0,.4)'); sg.addColorStop(.5, 'rgba(255,255,255,.12)'); sg.addColorStop(1, 'rgba(0,0,0,.4)');
+  ctx.fillStyle = sg; ctx.fillRect(BW / 2 - 7, 0, 14, BH);
+  ctx.restore();
+
+  pcEl.textContent = 'Cover'; bP.disabled = true; bN.disabled = false;
+  PL.innerHTML = ''; PL.style.background = 'transparent';
+  PR.innerHTML = ''; PR.style.background = 'transparent';
+}
+
+function showSpread(s) {
+  const li = s * 2, ri = s * 2 + 1;
+  PL.innerHTML  = li < TOTAL ? PAGES[li].html  : '';
+  PR.innerHTML  = ri < TOTAL ? PAGES[ri].html  : '';
+  PL.style.background = li < TOTAL ? PAGES[li].bg : '#f7f2e8';
+  PR.style.background = ri < TOTAL ? PAGES[ri].bg : '#f7f2e8';
+  ctx.clearRect(0, 0, BW, BH);
+  pcEl.textContent = `${s + 1} / ${NSPR}`;
+  bP.disabled = false;
+  bN.disabled = s >= NSPR - 1;
+  preload(s);
+}
+
+// ═══════════════════════════════════════════════════
+// ULTRA-REALISTIC PAPER SOUND ENGINE
+// ═══════════════════════════════════════════════════
+let _AC = null;
+function getAC() {
+  if (!_AC) _AC = new (window.AudioContext || window.webkitAudioContext)();
+  if (_AC.state === 'suspended') _AC.resume();
+  return _AC;
+}
+// Deterministic LCG — reproducible noise per channel
+function lcg(seed) {
+  let s = seed >>> 0;
+  return () => { s = (Math.imul(1664525, s) + 1013904223) >>> 0; return s / 4294967296 * 2 - 1; };
+}
+
+let _bufs = null;
+function getBufs() {
+  if (_bufs) return _bufs;
+  const a = getAC(), sr = a.sampleRate;
+
+  // 1. DRAG LOOP — loopable paper friction (0.55s)
+  const dragN = Math.floor(sr * 0.55);
+  const dragB = a.createBuffer(2, dragN, sr);
+  [0, 1].forEach(ch => {
+    const d = dragB.getChannelData(ch), r = lcg(ch ? 0xBEEF : 0xDEAD);
+    for (let i = 0; i < dragN; i++) {
+      const t = i / dragN;
+      const base = r() * 0.30;
+      const snap = Math.abs(r()) > 0.984 ? r() * 1.6 : 0;
+      const swell = 0.72 + 0.28 * Math.sin(Math.PI * 2 * 2.8 * t + ch * 1.1);
+      const flutter = Math.sin(Math.PI * 2 * 118 * (i / sr)) * 0.08 * Math.sin(Math.PI * 2 * 0.9 * t);
+      d[i] = (base + snap + flutter) * swell;
+    }
+  });
+
+  // 2. GRAB CRINKLE — initial paper bend (0.07s)
+  const grabN = Math.floor(sr * 0.07);
+  const grabB = a.createBuffer(2, grabN, sr);
+  [0, 1].forEach(ch => {
+    const d = grabB.getChannelData(ch), r = lcg(ch ? 0x2222 : 0x1111);
+    for (let i = 0; i < grabN; i++) {
+      const t = i / grabN;
+      const env = Math.exp(-t * 60) * (1 + 0.4 * Math.sin(t * Math.PI * 18));
+      d[i] = (r() * (Math.abs(r()) > 0.5 ? 1.4 : 0.5) + Math.sin(Math.PI * 2 * 310 * (i / sr)) * Math.exp(-t * 40) * 0.45) * env;
+    }
+  });
+
+  // 3. WHOOSH — page arc through air (0.20s)
+  const whoN = Math.floor(sr * 0.20);
+  const whoB = a.createBuffer(2, whoN, sr);
+  [0, 1].forEach(ch => {
+    const d = whoB.getChannelData(ch), r = lcg(ch ? 0xBBBB : 0xAAAA);
+    for (let i = 0; i < whoN; i++) {
+      const t = i / whoN;
+      const env = Math.exp(-Math.pow((t - 0.32) * 3.8, 2));
+      d[i] = (r() * 0.38 + Math.sin(Math.PI * 2 * 195 * (i / sr) + r() * 0.15) * 0.20 * Math.exp(-t * 7) + r() * 0.15 * Math.sin(Math.PI * 2 * 3800 * (i / sr))) * env;
+    }
+  });
+
+  // 4. SLAP — page hitting book (0.10s)
+  const slpN = Math.floor(sr * 0.10);
+  const slpB = a.createBuffer(2, slpN, sr);
+  [0, 1].forEach(ch => {
+    const d = slpB.getChannelData(ch), r = lcg(ch ? 0x4444 : 0x3333);
+    for (let i = 0; i < slpN; i++) {
+      const t = i / slpN;
+      d[i] = (Math.exp(-t * 70) * r() * 1.15 + Math.sin(Math.PI * 2 * 440 * (i / sr)) * Math.exp(-t * 30) * 0.42 + r() * Math.exp(-t * 16) * 0.28) * (ch ? 0.93 : 1.0);
+    }
+  });
+
+  // 5. SETTLE — trailing rustle (0.16s)
+  const setN = Math.floor(sr * 0.16);
+  const setB = a.createBuffer(2, setN, sr);
+  [0, 1].forEach(ch => {
+    const d = setB.getChannelData(ch), r = lcg(ch ? 0x6666 : 0x5555);
+    for (let i = 0; i < setN; i++) {
+      const t = i / setN;
+      d[i] = (r() * 0.50 + (Math.abs(r()) > 0.975 ? r() * 0.85 : 0) + Math.sin(Math.PI * 2 * 5600 * (i / sr) + r()) * 0.10) * Math.exp(-t * 9) * 0.55;
+    }
+  });
+
+  _bufs = { drag: dragB, grab: grabB, who: whoB, slp: slpB, set: setB };
+  return _bufs;
+}
+
+function paperFilter(snap) {
+  const a = getAC();
+  const hp = a.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = snap ? 140 : 240; hp.Q.value = 0.65;
+  const bp = a.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1100; bp.Q.value = 0.42;
+  const pk = a.createBiquadFilter(); pk.type = 'peaking'; pk.frequency.value = 3800; pk.gain.value = snap ? 9 : 6; pk.Q.value = 1.15;
+  const lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 7500; lp.Q.value = 0.5;
+  hp.connect(bp); bp.connect(pk); pk.connect(lp);
+  return { i: hp, o: lp, bp };
+}
+
+let _drag = null;
+function startDrag() {
+  if (_drag) return;
+  let a, bufs;
+  try { a = getAC(); bufs = getBufs(); } catch(e) { return; }
+  const { drag, grab } = bufs;
+  // Grab burst
+  const gS = a.createBufferSource(); gS.buffer = grab;
+  const gF = paperFilter(false), gG = a.createGain(); gG.gain.value = 0.85;
+  gS.connect(gF.i); gF.o.connect(gG); gG.connect(a.destination); gS.start();
+  // Loop
+  const src = a.createBufferSource(); src.buffer = drag; src.loop = true;
+  const lfo = a.createOscillator(); lfo.type = 'sine'; lfo.frequency.value = 5.5 + Math.random() * 4;
+  const lfoG = a.createGain(); lfoG.gain.value = 0.07;
+  lfo.connect(lfoG);
+  const chain = paperFilter(false);
+  const master = a.createGain();
+  master.gain.setValueAtTime(0.001, a.currentTime);
+  master.gain.linearRampToValueAtTime(0.60, a.currentTime + 0.05);
+  lfoG.connect(master.gain);
+  src.connect(chain.i); chain.o.connect(master); master.connect(a.destination);
+  lfo.start(); src.start();
+  _drag = { src, lfo, master, bp: chain.bp };
+}
+function updateDrag(speed) {
+  if (!_drag) return;
+  let a;
+  try { a = getAC(); } catch(e) { return; }
+  _drag.master.gain.setTargetAtTime(0.30 + speed * 0.60, a.currentTime, 0.035);
+  _drag.bp.frequency.setTargetAtTime(800 + speed * 1100, a.currentTime, 0.05);
+}
+function stopDrag() {
+  if (!_drag) return;
+  const a = getAC(), d = _drag; _drag = null;
+  d.master.gain.cancelScheduledValues(a.currentTime);
+  d.master.gain.setValueAtTime(d.master.gain.value, a.currentTime);
+  d.master.gain.exponentialRampToValueAtTime(0.001, a.currentTime + 0.055);
+  setTimeout(() => { try { d.src.stop(); d.lfo.stop(); } catch (e) {} }, 100);
+}
+function playSnap() {
+  stopDrag();
+  let a, who, slp, set;
+  try { a = getAC(); ({ who, slp, set } = getBufs()); } catch(e) { return; }
+  const wS = a.createBufferSource(); wS.buffer = who;
+  const wF = paperFilter(true), wG = a.createGain(); wG.gain.value = 0.80;
+  wS.connect(wF.i); wF.o.connect(wG); wG.connect(a.destination); wS.start();
+  const sS = a.createBufferSource(); sS.buffer = slp;
+  const sF = paperFilter(true), sG = a.createGain(); sG.gain.value = 1.05;
+  sS.connect(sF.i); sF.o.connect(sG); sG.connect(a.destination); sS.start(a.currentTime + 0.060);
+  const rS = a.createBufferSource(); rS.buffer = set;
+  const rF = paperFilter(false), rG = a.createGain(); rG.gain.value = 0.48;
+  rS.connect(rF.i); rF.o.connect(rG); rG.connect(a.destination); rS.start(a.currentTime + 0.115);
+}
+function playBack() {
+  stopDrag();
+  let a, grab;
+  try { a = getAC(); ({ grab } = getBufs()); } catch(e) { return; }
+  const src = a.createBufferSource(); src.buffer = grab;
+  const f = paperFilter(false), g = a.createGain();
+  g.gain.setValueAtTime(0.50, a.currentTime); g.gain.exponentialRampToValueAtTime(0.001, a.currentTime + 0.08);
+  src.connect(f.i); f.o.connect(g); g.connect(a.destination); src.start();
+}
+
+// ═══════════════════════════════════════════════════
+// PAGE CURL RENDERER
+// ═══════════════════════════════════════════════════
+function renderCurl(front, back, dir, p, oy) {
+  // ox is always PW*0.82 — the right edge of either half-page
+  const ox = PW * 0.82;
+  ctx.clearRect(0, 0, BW, BH);
+  if (p < 0.005) return;
+  if (dir === 'forward') {
+    _curlL(front, back, p, ox, oy);
+  } else {
+    ctx.save(); ctx.translate(BW, 0); ctx.scale(-1, 1);
+    _curlL(front, back, p, ox, oy);
+    ctx.restore();
+  }
+}
+
+function _curlL(front, back, p, ox, oy) {
+  const fX = ox * (1 - p);
+  const bend = Math.sin(p * Math.PI) * 46;
+  const tipY = oy + (BH / 2 - oy) * p * 0.68;
+
+  // 1. Page revealed behind
+  if (back) {
+    ctx.save(); ctx.globalAlpha = Math.min(1, p / 0.22);
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(fX, 0);
+    ctx.quadraticCurveTo(fX - bend * .5, tipY, fX, BH); ctx.lineTo(0, BH); ctx.closePath(); ctx.clip();
+    ctx.drawImage(back, 0, 0, PW, BH); ctx.restore();
+  } else {
+    ctx.save(); ctx.globalAlpha = Math.min(1, p / 0.22); ctx.fillStyle = '#f7f2e8';
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(fX, 0);
+    ctx.quadraticCurveTo(fX - bend * .5, tipY, fX, BH); ctx.lineTo(0, BH); ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+
+  // 2. Turning page body
+  ctx.save();
+  ctx.beginPath(); ctx.moveTo(PW, 0); ctx.lineTo(fX, 0);
+  ctx.quadraticCurveTo(fX - bend, tipY, fX, BH); ctx.lineTo(PW, BH); ctx.closePath(); ctx.clip();
+  if (front) { ctx.drawImage(front, 0, 0, PW, BH); } else { ctx.fillStyle = '#f7f2e8'; ctx.fill(); }
+  ctx.globalAlpha = 0.022;
+  for (let y = 20; y < BH; y += 25) {
+    ctx.beginPath(); ctx.moveTo(fX, y); ctx.lineTo(PW, y);
+    ctx.strokeStyle = '#000'; ctx.lineWidth = 1; ctx.stroke();
+  }
+  ctx.restore();
+
+  // 3. Crease dark shadow
+  const cs = ctx.createLinearGradient(fX, 0, fX + 62, 0);
+  cs.addColorStop(0, 'rgba(0,0,0,.26)'); cs.addColorStop(.42, 'rgba(0,0,0,.07)'); cs.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.save(); ctx.beginPath(); ctx.moveTo(PW, 0); ctx.lineTo(fX, 0);
+  ctx.quadraticCurveTo(fX - bend, tipY, fX, BH); ctx.lineTo(PW, BH); ctx.closePath();
+  ctx.fillStyle = cs; ctx.fill(); ctx.restore();
+
+  // 4. Crease highlight
+  ctx.save(); ctx.globalAlpha = 0.5 * (1 - p * 0.38);
+  ctx.beginPath(); ctx.moveTo(fX, 0); ctx.quadraticCurveTo(fX - bend, tipY, fX, BH);
+  ctx.strokeStyle = 'rgba(255,255,255,.92)'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.restore();
+
+  // 5. Cast shadow onto static page
+  const sw = Math.max(0, 42 * (1 - p));
+  if (sw > 1) {
+    const ss = ctx.createLinearGradient(fX - sw, 0, fX, 0);
+    ss.addColorStop(0, 'rgba(0,0,0,0)'); ss.addColorStop(1, 'rgba(0,0,0,.13)');
+    ctx.save(); ctx.fillStyle = ss; ctx.fillRect(0, 0, fX + 2, BH); ctx.restore();
+  }
+
+  // 6. Ghost backface >50%
+  if (p > 0.5 && back) {
+    ctx.save(); ctx.globalAlpha = (p - 0.5) * 2 * 0.22;
+    ctx.translate(fX * 2, 0); ctx.scale(-1, 1); ctx.drawImage(back, 0, 0, PW, BH); ctx.restore();
+  }
+}
+
+// Cover-open curl: right half of closed book peels open
+function drawCoverOpen(p, backBmp) {
+  ctx.clearRect(0, 0, BW, BH);
+  const g = ctx.createLinearGradient(0, 0, BW, BH);
+  g.addColorStop(0, '#0f2d1e'); g.addColorStop(.5, '#1b4332'); g.addColorStop(1, '#163829');
+  ctx.fillStyle = g; ctx.roundRect(0, 0, BW, BH, 8); ctx.fill();
+  // spine
+  const sg = ctx.createLinearGradient(BW / 2 - 7, 0, BW / 2 + 7, 0);
+  sg.addColorStop(0, 'rgba(0,0,0,.4)'); sg.addColorStop(.5, 'rgba(255,255,255,.12)'); sg.addColorStop(1, 'rgba(0,0,0,.4)');
+  ctx.fillStyle = sg; ctx.fillRect(BW / 2 - 7, 0, 14, BH);
+  // Curl: foldX starts at BW (right edge) and sweeps left to PW (spine)
+  const fX = BW - (BW - PW) * p;
+  const bend = Math.sin(p * Math.PI) * 42, tY = BH / 2;
+  // Revealed first spread page behind
+  if (backBmp && p > 0.04) {
+    ctx.save(); ctx.globalAlpha = Math.min(1, p / 0.28);
+    ctx.beginPath(); ctx.moveTo(PW, 0); ctx.lineTo(fX, 0);
+    ctx.quadraticCurveTo(fX + bend * .5, tY, fX, BH); ctx.lineTo(PW, BH); ctx.closePath(); ctx.clip();
+    ctx.drawImage(backBmp, PW, 0, PW, BH); ctx.restore();
+  }
+  // Cover right half still showing
+  ctx.save();
+  ctx.beginPath(); ctx.moveTo(BW, 0); ctx.lineTo(fX, 0);
+  ctx.quadraticCurveTo(fX + bend, tY, fX, BH); ctx.lineTo(BW, BH); ctx.closePath(); ctx.clip();
+  const g2 = ctx.createLinearGradient(PW, 0, BW, 0);
+  g2.addColorStop(0, '#1b4332'); g2.addColorStop(1, '#0f2d1e');
+  ctx.fillStyle = g2; ctx.fill(); ctx.restore();
+  // Crease
+  ctx.save();
+  ctx.beginPath(); ctx.moveTo(fX, 0); ctx.quadraticCurveTo(fX + bend, tY, fX, BH);
+  ctx.strokeStyle = 'rgba(255,255,255,.38)'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.restore();
+}
+
+// Cover-close curl: backward from spread 0
+function drawCoverClose(p, frontBmp) {
+  ctx.clearRect(0, 0, BW, BH);
+  const g = ctx.createLinearGradient(0, 0, BW, BH);
+  g.addColorStop(0, '#0f2d1e'); g.addColorStop(.5, '#1b4332'); g.addColorStop(1, '#163829');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, BW, BH);
+  _curlL(frontBmp, null, p, PW * 0.82, BH / 2);
+}
+
+// ═══════════════════════════════════════════════════
+// DRAG SYSTEM — FIXED FOR ALL SPREADS
+// ═══════════════════════════════════════════════════
+let DR = null, _lx = 0, _lt = 0, _spd = 0;
+
+function bookXY(e) {
+  const r = shell.getBoundingClientRect();
+  const src = e.touches ? e.touches[0] : e;
+  return { x: src.clientX - r.left, y: src.clientY - r.top };
+}
+
+cv.addEventListener('mousedown',  onDown, { passive: false });
+cv.addEventListener('touchstart', onDown, { passive: false });
+document.addEventListener('mousemove',  onMove, { passive: false });
+document.addEventListener('touchmove',  onMove, { passive: false });
+document.addEventListener('mouseup',    onUp);
+document.addEventListener('touchend',   onUp);
+
+function onDown(e) {
+  if (busy) return;
+  // Prevent browser scroll/selection immediately for touch
+  e.preventDefault();
+  try { getBufs(); } catch (_) {}
+  const { x, y } = bookXY(e);
+  if (x < 0 || x > BW || y < 0 || y > BH) return;
+  _lx = x; _lt = performance.now(); _spd = 0;
+
+  // ── COVER closed: only right half is draggable (forward) ──
+  if (currentSpread === -1) {
+    if (x >= PW) {
+      startDrag();
+      // For cover open: track how far right half has moved left
+      // startX = x, delta = startX - currentX (positive = dragging left)
+      DR = { mode: 'coverOpen', startX: x, startY: y, p: 0, rafId: 0,
+             back: getBmp(0) }; // page 0 = left page of spread 0
+      cv.style.cursor = 'grabbing'; e.preventDefault();
+    }
+    return;
+  }
+
+  // ── Spread open ──
+  const li = currentSpread * 2;
+  const ri = currentSpread * 2 + 1;
+
+  if (x >= PW) {
+    // ── RIGHT half dragged LEFT = go FORWARD ──
+    if (currentSpread >= NSPR - 1) return; // already last
+    startDrag();
+    // front = current right page, back = next left page
+    DR = {
+      mode: 'forward',
+      startX: x, startY: y, p: 0, rafId: 0,
+      front: getBmp(ri),
+      back:  getBmp((currentSpread + 1) * 2)
+    };
+    cv.style.cursor = 'grabbing'; e.preventDefault();
+
+  } else {
+    // ── LEFT half dragged RIGHT = go BACKWARD ──
+    startDrag();
+    if (currentSpread === 0) {
+      // Close back to cover
+      DR = {
+        mode: 'coverClose',
+        startX: x, startY: y, p: 0, rafId: 0,
+        front: getBmp(ri) // right page peels back to reveal cover
+      };
+    } else {
+      // Normal backward: right page of current spread flips back
+      DR = {
+        mode: 'backward',
+        startX: x, startY: y, p: 0, rafId: 0,
+        front: getBmp(ri),
+        back:  getBmp((currentSpread - 1) * 2 + 1)
+      };
+    }
+    cv.style.cursor = 'grabbing'; e.preventDefault();
+  }
+}
+
+function onMove(e) {
+  // Cursor hints when not dragging
+  if (!DR) {
+    if (!busy) {
+      const { x } = bookXY(e);
+      if (currentSpread === -1) {
+        cv.style.cursor = x >= PW ? 'grab' : 'default';
+      } else {
+        cv.style.cursor = (x >= PW && currentSpread < NSPR-1) || x < PW ? 'grab' : 'default';
+      }
+    }
+    return;
+  }
+  e.preventDefault();
+
+  const { x, y } = bookXY(e);
+
+  // Smoothed speed for audio modulation
+  const now = performance.now(), dt = Math.max(1, now - _lt);
+  _spd = _spd * 0.72 + Math.abs(x - _lx) / dt * 0.28;
+  _lx = x; _lt = now;
+  try { updateDrag(Math.min(1, _spd / 1.6)); } catch(e2) {}
+
+  // Progress 0..0.97: how far the page has turned
+  const isForward = DR.mode === 'forward' || DR.mode === 'coverOpen';
+  const delta = isForward ? (DR.startX - x) : (x - DR.startX);
+  DR.p = Math.max(0, Math.min(0.97, delta / PW));
+
+  // Throttle render to one rAF per frame
+  if (!DR.rafId) {
+    DR.rafId = requestAnimationFrame(() => {
+      DR.rafId = 0;
+      if (DR) _renderDR(DR, DR.p, DR.startY);
+    });
+  }
+}
+
+// _renderDR takes explicit descriptor d — never reads global DR (which may be null)
+function _renderDR(d, p, oy) {
+  if (d.mode === 'coverOpen') {
+    drawCoverOpen(p, d.back);
+  } else if (d.mode === 'coverClose') {
+    drawCoverClose(p, d.front);
+  } else if (d.mode === 'forward') {
+    renderCurl(d.front, d.back, 'forward', p, oy);
+  } else {
+    renderCurl(d.front, d.back, 'backward', p, oy);
+  }
+}
+
+function onUp() {
+  if (!DR) return;
+  if (DR.rafId) { cancelAnimationFrame(DR.rafId); DR.rafId = 0; }
+  const d = DR;
+  DR = null;                    // clear BEFORE calling animFlip
+  cv.style.cursor = 'default';
+  const commit = d.p > 0.33;
+  try { commit ? playSnap() : playBack(); } catch(e) {}
+  animFlip(d, commit);
+}
+
+function animFlip(d, commit) {
+  busy = true;
+  const from = d.p, to = commit ? 1 : 0;
+  const dur = commit ? (1 - from) * 380 : from * 240;
+  const t0 = performance.now();
+  const snapAtSpread = currentSpread; // capture at start
+
+  function step(now) {
+    let t = dur > 0 ? Math.min(1, (now - t0) / dur) : 1;
+    t = commit ? (t < .5 ? 2 * t * t : -1 + (4 - 2 * t) * t) : 1 - Math.pow(1 - t, 3);
+    const p = from + (to - from) * t;
+    _renderDR(d, p, d.startY || BH / 2);
+    if (t < 1) { requestAnimationFrame(step); return; }
+
+    // Animation done — commit or restore
+    ctx.clearRect(0, 0, BW, BH);
+    if (commit) {
+      if (d.mode === 'coverOpen') {
+        currentSpread = 0; showSpread(0);
+      } else if (d.mode === 'coverClose') {
+        currentSpread = -1; drawCover();
+      } else if (d.mode === 'forward') {
+        currentSpread = Math.min(NSPR - 1, snapAtSpread + 1);
+        showSpread(currentSpread);
+      } else { // backward
+        currentSpread = Math.max(0, snapAtSpread - 1);
+        showSpread(currentSpread);
+      }
+    } else {
+      if (currentSpread === -1) drawCover(); else showSpread(currentSpread);
+    }
+    busy = false;
+  }
+  requestAnimationFrame(step);
+}
+
+// ═══════════════════════════════════════════════════
+// BUTTON NAV
+// ═══════════════════════════════════════════════════
+async function flipBtn(dir) {
+  if (busy) return;
+  try { getBufs(); } catch (_) {}
+  playSnap();
+  await new Promise(r => setTimeout(r, 0));
+
+  if (dir === 'forward') {
+    if (currentSpread === -1) {
+      animFlip({ mode: 'coverOpen', p: 0, startY: BH / 2, back: getBmp(0) }, true);
+    } else if (currentSpread < NSPR - 1) {
+      const ri = currentSpread * 2 + 1;
+      animFlip({ mode: 'forward', p: 0, startY: BH / 2,
+        front: getBmp(ri), back: getBmp((currentSpread + 1) * 2) }, true);
+    }
+  } else {
+    if (currentSpread === -1) return;
+    if (currentSpread === 0) {
+      animFlip({ mode: 'coverClose', p: 0, startY: BH / 2, front: getBmp(1) }, true);
+    } else {
+      const ri = currentSpread * 2 + 1;
+      animFlip({ mode: 'backward', p: 0, startY: BH / 2,
+        front: getBmp(ri), back: getBmp((currentSpread - 1) * 2 + 1) }, true);
+    }
+  }
+}
+
+bN.addEventListener('click', () => flipBtn('forward'));
+bP.addEventListener('click', () => flipBtn('backward'));
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') flipBtn('forward');
+  if (e.key === 'ArrowLeft')  flipBtn('backward');
+});
+
+// ═══════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════
+currentSpread = -1;
+drawCover();
+for (let i = 0; i < 8; i++) cachePage(i);
+</script>
+</body>
+</html>
